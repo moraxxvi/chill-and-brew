@@ -1,0 +1,256 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Chill & Brew — кофейня в Алматы</title>
+  <meta name="description" content="Кофе, матча и десерты. Предзаказ навынос через Telegram — забираете без очереди.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Manrope:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <!-- помечаем, что JS включён: без него секции не прячутся до прокрутки -->
+  <script>document.documentElement.classList.add("js");</script>
+</head>
+<body>
+
+  <!-- 1. ШАПКА -->
+  <header class="header">
+    <a class="logo" href="#top"><span>chill</span>BREW</a>
+    <nav class="nav">
+      <span class="nav-pill" aria-hidden="true"></span>
+      <a href="#menu">Меню</a>
+      <a href="#preorder">Навынос</a>
+      <a href="#contacts">Контакты</a>
+    </nav>
+    <!-- Когда будет бот предзаказа, замени #preorder на ссылку t.me/... -->
+    <a class="btn btn-small" href="#preorder">Заказать</a>
+  </header>
+
+  <main id="top">
+
+    <!-- 2. ГЛАВНЫЙ ЭКРАН -->
+    <section class="hero">
+      <div class="hero-text">
+        <h1 class="wordmark"><span>chill</span>BREW</h1>
+        <p>Кофе, матча и десерты в двух минутах от метро. Закажите в Telegram по дороге и заберите без очереди.</p>
+        <div class="hero-actions">
+          <a class="btn" href="#preorder">Заказать навынос</a>
+          <a class="btn btn-ghost" href="#menu">Смотреть меню</a>
+        </div>
+      </div>
+      <!-- главное фото грузится сразу (без lazy), остальные — когда до них доскроллят -->
+      <img class="hero-photo" src="img/hero.webp" alt="Стол сверху: капучино, матча-латте, баскский чизкейк и миндальный круассан" width="900" height="1117" fetchpriority="high">
+    </section>
+
+    <!-- Бегущая строка -->
+    <div class="ticker" aria-hidden="true">
+      <div class="ticker-track">
+        <span>Свежая обжарка каждую неделю ✦ Матча из Японии ✦ Навынос без очереди ✦ Овсяное молоко без доплаты ✦ </span>
+        <span>Свежая обжарка каждую неделю ✦ Матча из Японии ✦ Навынос без очереди ✦ Овсяное молоко без доплаты ✦ </span>
+      </div>
+    </div>
+
+    <!-- 3. МЕНЮ -->
+    <section class="section reveal" id="menu">
+      <h2>Меню</h2>
+      <div class="menu">
+
+        <div class="tabs" role="tablist" aria-label="Категории меню">
+          <button class="tab active" role="tab" aria-selected="true" data-cat="classic">Классика</button>
+          <button class="tab" role="tab" aria-selected="false" data-cat="signature">Авторский</button>
+          <button class="tab" role="tab" aria-selected="false" data-cat="matcha">Матча</button>
+          <button class="tab" role="tab" aria-selected="false" data-cat="desserts">Десерты</button>
+        </div>
+
+        <div class="items">
+          <!-- Классика -->
+          <article class="item" data-cat="classic"><img src="img/espresso.webp" alt="Двойной эспрессо в тёмной керамической чашке" width="640" height="640" loading="lazy" decoding="async"><h3>Эспрессо</h3><p>Двойной шот на зерне из Эфиопии.</p><div class="item-foot"><span class="price">900 ₸</span><a class="add" href="#preorder" aria-label="Заказать: Эспрессо">+</a></div></article>
+          <article class="item" data-cat="classic"><img src="img/americano.webp" alt="Американо в тёмной керамической чашке" width="640" height="640" loading="lazy" decoding="async"><h3>Американо</h3><p>Эспрессо и горячая вода, 300 мл.</p><div class="item-foot"><span class="price">1 100 ₸</span><a class="add" href="#preorder" aria-label="Заказать: Американо">+</a></div></article>
+          <article class="item" data-cat="classic"><img src="img/cappuccino.webp" alt="Капучино с латте-артом в виде сердца" width="640" height="640" loading="lazy" decoding="async"><h3>Капучино</h3><p>Эспрессо и плотная молочная пена.</p><div class="item-foot"><span class="price">1 500 ₸</span><a class="add" href="#preorder" aria-label="Заказать: Капучино">+</a></div></article>
+          <article class="item" data-cat="classic"><img src="img/flat-white.webp" alt="Флэт уайт с латте-артом" width="640" height="640" loading="lazy" decoding="async"><h3>Флэт уайт</h3><p>Двойной эспрессо, меньше молока, ярче вкус.</p><div class="item-foot"><span class="price">1 700 ₸</span><a class="add" href="#preorder" aria-label="Заказать: Флэт уайт">+</a></div></article>
+
+          <!-- Авторский -->
+          <article class="item" data-cat="signature" hidden><img src="img/cinnamon-cocoa.webp" alt="Капучино, посыпанный какао, с палочкой корицы" width="640" height="640" loading="lazy" decoding="async"><h3>Корица и какао</h3><p>Капучино с корицей и посыпкой из какао.</p><div class="item-foot"><span class="price">1 900 ₸</span><a class="add" href="#preorder" aria-label="Заказать: Корица и какао">+</a></div></article>
+          <article class="item" data-cat="signature" hidden><img src="img/caramel-latte.webp" alt="Латте с сеткой из карамельного соуса" width="640" height="640" loading="lazy" decoding="async"><h3>Карамельный латте</h3><p>Латте с соусом из солёной карамели.</p><div class="item-foot"><span class="price">1 900 ₸</span><a class="add" href="#preorder" aria-label="Заказать: Карамельный латте">+</a></div></article>
+          <article class="item" data-cat="signature" hidden><img src="img/lavender-raf.webp" alt="Раф с веточкой сушёной лаванды" width="640" height="640" loading="lazy" decoding="async"><h3>Лавандовый раф</h3><p>Сливочный раф с лавандовым сиропом.</p><div class="item-foot"><span class="price">2 100 ₸</span><a class="add" href="#preorder" aria-label="Заказать: Лавандовый раф">+</a></div></article>
+
+          <!-- Матча -->
+          <article class="item" data-cat="matcha" hidden><img src="img/matcha-latte.webp" alt="Матча-латте с латте-артом" width="640" height="640" loading="lazy" decoding="async"><h3>Матча-латте</h3><p>Японская матча на молоке на выбор.</p><div class="item-foot"><span class="price">2 000 ₸</span><a class="add" href="#preorder" aria-label="Заказать: Матча-латте">+</a></div></article>
+          <article class="item" data-cat="matcha" hidden><img src="img/dalgona-matcha.webp" alt="Холодная далгона-матча в стеклянной кружке" width="640" height="640" loading="lazy" decoding="async"><h3>Далгона-матча</h3><p>Взбитая матча поверх холодного молока.</p><div class="item-foot"><span class="price">2 200 ₸</span><a class="add" href="#preorder" aria-label="Заказать: Далгона-матча">+</a></div></article>
+          <article class="item" data-cat="matcha" hidden><img src="img/blueberry-matcha.webp" alt="Слоистая черничная матча с ягодами сверху" width="640" height="640" loading="lazy" decoding="async"><h3>Черничная матча</h3><p>Матча с черничным пюре и льдом.</p><div class="item-foot"><span class="price">2 300 ₸</span><a class="add" href="#preorder" aria-label="Заказать: Черничная матча">+</a></div></article>
+
+          <!-- Десерты -->
+          <article class="item" data-cat="desserts" hidden><img src="img/cheesecake.webp" alt="Кусок баскского чизкейка с карамельной корочкой" width="640" height="640" loading="lazy" decoding="async"><h3>Сан-Себастьян</h3><p>Баскский чизкейк с карамельной корочкой.</p><div class="item-foot"><span class="price">2 200 ₸</span><a class="add" href="#preorder" aria-label="Заказать: Сан-Себастьян">+</a></div></article>
+          <article class="item" data-cat="desserts" hidden><img src="img/almond-croissant.webp" alt="Круассан с миндальными лепестками" width="640" height="640" loading="lazy" decoding="async"><h3>Миндальный круассан</h3><p>Слоёное тесто, миндальный крем.</p><div class="item-foot"><span class="price">1 400 ₸</span><a class="add" href="#preorder" aria-label="Заказать: Миндальный круассан">+</a></div></article>
+          <article class="item" data-cat="desserts" hidden><img src="img/brownie.webp" alt="Шоколадный брауни на тёмной тарелке" width="640" height="640" loading="lazy" decoding="async"><h3>Брауни</h3><p>Тёмный шоколад, влажная серединка.</p><div class="item-foot"><span class="price">1 200 ₸</span><a class="add" href="#preorder" aria-label="Заказать: Брауни">+</a></div></article>
+        </div>
+      </div>
+
+      <div class="milk">
+        <span>Альтернативное молоко без доплаты:</span>
+        <button class="chip active" aria-pressed="true">Овсяное</button>
+        <button class="chip" aria-pressed="false">Соевое</button>
+        <button class="chip" aria-pressed="false">Миндальное</button>
+      </div>
+    </section>
+
+    <!-- 4. ПРЕДЗАКАЗ ЧЕРЕЗ БОТ -->
+    <section class="section preorder reveal" id="preorder">
+      <h2>Навынос без очереди</h2>
+      <ol class="steps">
+        <li><b>Выберите напиток</b><span>В Telegram-боте: размер, молоко, сироп.</span></li>
+        <li><b>Скажите, когда придёте</b><span>Через 5, 10 или 15 минут.</span></li>
+        <li><b>Заберите на стойке</b><span>Стакан с вашим именем уже ждёт.</span></li>
+      </ol>
+      <a class="btn" href="#preorder">Заказать в Telegram</a>
+
+      <!-- Доставка через агрегаторы.
+           Для настоящей кофейни замени ссылки на страницу заведения в каждом сервисе. -->
+      <div class="delivery">
+        <div class="delivery-text">
+          <h3>Или доставка домой</h3>
+          <p>Привезут через сервис, которым вы уже пользуетесь.</p>
+        </div>
+        <div class="delivery-links">
+          <a class="agg" href="https://wolt.com/" target="_blank" rel="noopener">Wolt <span aria-hidden="true">↗</span></a>
+          <a class="agg" href="https://glovoapp.com/" target="_blank" rel="noopener">Glovo <span aria-hidden="true">↗</span></a>
+          <a class="agg" href="https://eda.yandex.kz/" target="_blank" rel="noopener">Яндекс Еда <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+      <p class="delivery-note">Демо: ссылки ведут на главные страницы сервисов.</p>
+    </section>
+
+    <!-- 5. ОТЗЫВЫ -->
+    <section class="section reveal" id="reviews">
+      <div class="section-head">
+        <h2>Отзывы</h2>
+        <div class="carousel-nav">
+          <button class="arrow" id="prev" aria-label="Предыдущие отзывы">←</button>
+          <button class="arrow" id="next" aria-label="Следующие отзывы">→</button>
+        </div>
+      </div>
+      <p class="note">Примеры отзывов для демо</p>
+      <div class="reviews" id="reviews-track">
+        <blockquote><p>Заказываю из автобуса, выхожу на остановке — капучино уже стоит. Утро стало на 15 минут длиннее.</p><cite>— Аружан</cite></blockquote>
+        <blockquote><p>Лучшая далгона-матча в городе, и овсяное молоко без доплаты. Наконец-то.</p><cite>— Дина</cite></blockquote>
+        <blockquote><p>Сидел тут с ноутбуком полдня: тихо, розетки у каждого стола, Wi-Fi не отваливается.</p><cite>— Ерлан</cite></blockquote>
+        <blockquote><p>Сан-Себастьян тут лучше, чем в половине ресторанов. Беру к нему флэт уайт, и это идеальный вечер.</p><cite>— Камила</cite></blockquote>
+        <blockquote><p>Бариста запомнил, что я пью раф без сахара. Мелочь, а приятно возвращаться.</p><cite>— Тимур</cite></blockquote>
+        <blockquote><p>Перед парами забегаем всей группой. Заказ через бота, никто не опаздывает.</p><cite>— Асель</cite></blockquote>
+        <blockquote><p>Лавандовый раф звучал странно, но теперь это мой любимый напиток. Рекомендую попробовать.</p><cite>— Мадина</cite></blockquote>
+        <blockquote><p>Американо на эфиопском зерне — кислинка, ягоды, без горечи. Видно, что к кофе тут относятся серьёзно.</p><cite>— Нурсултан</cite></blockquote>
+      </div>
+    </section>
+
+    <!-- 6. КОНТАКТЫ -->
+    <section class="section reveal" id="contacts">
+      <h2>Заходите в гости</h2>
+      <div class="contacts">
+
+        <div class="contact-cards">
+          <a class="ccard" href="https://2gis.kz/almaty/search/%D0%96%D0%B0%D0%BD%D0%B4%D0%BE%D1%81%D0%BE%D0%B2%D0%B0%2058" target="_blank" rel="noopener">
+            <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>
+            <span class="clabel">Адрес</span>
+            <b>ул. Жандосова, 58</b>
+            <span class="csub">2 минуты от метро</span>
+          </a>
+
+          <div class="ccard">
+            <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+            <span class="clabel">Ежедневно</span>
+            <b>8:00 – 22:00</b>
+            <!-- статус считается по времени Алматы в script.js -->
+            <span class="status" id="open-status">&nbsp;</span>
+          </div>
+
+          <a class="ccard" href="https://wa.me/77001234567" target="_blank" rel="noopener">
+            <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19l1.2-3.6A8 8 0 1 1 9 18.6L5 19z"/><path d="M9.5 9.5c.3 1.8 1.7 3.5 3.8 4.3l1.2-1.2 1.6.8"/></svg>
+            <span class="clabel">WhatsApp</span>
+            <b>+7 700 123 45 67</b>
+            <span class="csub">Ответим за пару минут</span>
+          </a>
+
+          <a class="ccard" href="https://instagram.com/" target="_blank" rel="noopener">
+            <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="5"/><circle cx="12" cy="12" r="3.6"/><circle cx="17" cy="7" r="0.6"/></svg>
+            <span class="clabel">Instagram</span>
+            <b>@chillbrew.demo</b>
+            <span class="csub">Новинки меню и акции</span>
+          </a>
+        </div>
+
+        <!-- Карта-иллюстрация для демо.
+             Для настоящей кофейни замени этот блок на виджет из makemap.2gis.ru:
+             <iframe class="map" title="Карта: Chill & Brew" src="..."></iframe> -->
+        <div class="map-card">
+          <svg class="map-art" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+            <rect width="400" height="300" fill="#d9c7ad"/>
+            <path d="M-20 220 C 80 200, 120 120, 240 110 S 380 60, 430 40" class="river"/>
+            <rect x="250" y="170" width="120" height="90" rx="26" class="park"/>
+            <rect x="30" y="20" width="90" height="70" rx="22" class="park"/>
+            <g class="roads">
+              <path d="M0 150 H400"/><path d="M0 70 H400"/><path d="M0 245 H400"/>
+              <path d="M90 0 V300"/><path d="M200 0 V300"/><path d="M320 0 V300"/>
+            </g>
+            <g class="roads main"><path d="M0 150 H400"/><path d="M200 0 V300"/></g>
+          </svg>
+          <div class="pin" aria-hidden="true"><span>☕</span></div>
+          <div class="map-label">
+            <div>
+              <b>Chill & Brew</b>
+              <span>ул. Жандосова, 58</span>
+            </div>
+            <a class="btn btn-small" href="https://2gis.kz/almaty/search/%D0%96%D0%B0%D0%BD%D0%B4%D0%BE%D1%81%D0%BE%D0%B2%D0%B0%2058" target="_blank" rel="noopener">Маршрут в 2ГИС</a>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ===== ФУТЕР ===== -->
+  <footer class="footer">
+    <div class="footer-inner">
+      <div class="footer-top">
+        <div class="footer-cta">
+          <p class="footer-lead">Кофе уже ждёт.</p>
+          <a class="btn btn-cream" href="#preorder">Заказать навынос</a>
+        </div>
+
+        <nav class="footer-col" aria-label="Разделы сайта">
+          <span class="fhead">Разделы</span>
+          <a href="#menu">Меню</a>
+          <a href="#preorder">Навынос и доставка</a>
+          <a href="#reviews">Отзывы</a>
+          <a href="#contacts">Контакты</a>
+        </nav>
+
+        <div class="footer-col">
+          <span class="fhead">Связаться</span>
+          <a href="https://wa.me/77001234567" target="_blank" rel="noopener">WhatsApp</a>
+          <a href="https://instagram.com/" target="_blank" rel="noopener">Instagram</a>
+          <a href="#preorder">Telegram-бот</a>
+        </div>
+
+        <div class="footer-col">
+          <span class="fhead">Адрес</span>
+          <span>ул. Жандосова, 58</span>
+          <span>Ежедневно 8:00–22:00</span>
+        </div>
+      </div>
+
+      <!-- огромный логотип, как подпись внизу страницы -->
+      <div class="footer-mark" aria-hidden="true"><span>chill</span>BREW</div>
+
+      <div class="footer-bottom">
+        <span>© 2026 Chill & Brew — демо-проект</span>
+        <span>Сайт и бот предзаказа — <a href="https://moraxxvi.github.io" target="_blank" rel="noopener">Мансур</a></span>
+        <a class="to-top" href="#top" aria-label="Наверх">↑</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

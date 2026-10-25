@@ -1,0 +1,7 @@
+# служебные файлы macOS и редактора
+.DS_Store
+.vscode/
+.write_test
+
+# исходники фото до сжатия — сайту не нужны
+_photo-originals/
