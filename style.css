@@ -425,7 +425,11 @@ h2 {
   font-weight: 600;
   line-height: 1;
   text-decoration: none;
-  transition: background 0.35s var(--ease), color 0.35s var(--ease), transform 0.5s var(--spring), box-shadow 0.5s var(--ease);
+  border: 0;
+  padding: 0;
+  font-family: inherit;
+  cursor: pointer;
+  transition: background 0.35s var(--ease), color 0.35s var(--ease), transform 0.5s var(--spring), box-shadow 0.5s var(--ease), opacity 0.35s var(--ease);
 }
 
 .item:hover .add { box-shadow: 0 0 0 6px rgba(240, 230, 214, 0.18); }
@@ -944,6 +948,357 @@ a.ccard:hover .ico { transform: rotate(-8deg) scale(1.08); box-shadow: 0 0 22px 
   box-shadow: 0 0 26px -4px var(--glow);
 }
 
+/* ===== Акция дня (включается в админке) ===== */
+.promo {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+  margin: -8px 0 24px;
+  padding: 12px 18px 12px 12px;
+  border-radius: 28px;
+  background: var(--cream);
+  box-shadow: var(--soft-shadow), 0 0 40px -14px var(--glow);
+  animation: rise 0.8s var(--ease) both;
+}
+
+.promo[hidden] { display: none; }
+
+.promo b {
+  padding: 5px 14px;
+  border-radius: 999px;
+  background: var(--espresso);
+  color: var(--cream);
+  font-size: 13px;
+}
+
+/* ===== Счётчик «− N +» на карточке ===== */
+.stepper {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  border-radius: 999px;
+  transition: background 0.4s var(--ease);
+}
+
+/* пока позиции нет в корзине — виден только «+» */
+.item:not(.in-cart) .minus,
+.item:not(.in-cart) .count { display: none; }
+
+.item.in-cart .stepper { background: rgba(240, 230, 214, 0.14); padding: 3px; }
+
+.minus {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(240, 230, 214, 0.5);
+  background: transparent;
+  color: var(--cream);
+  font: inherit;
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 1;
+  cursor: pointer;
+  transition: background 0.35s var(--ease), color 0.35s var(--ease), transform 0.45s var(--spring);
+}
+
+.minus:hover { background: var(--cream); color: var(--espresso); transform: scale(1.08); }
+
+.count {
+  min-width: 22px;
+  text-align: center;
+  font-weight: 600;
+}
+
+/* «+» недоступен: позиция закончилась */
+.add:disabled { opacity: 0.4; cursor: default; }
+.add:disabled:hover { background: var(--cream); color: var(--espresso); transform: none; }
+
+/* на узкой карточке телефона счётчик уходит отдельной строкой под цену */
+.item.in-cart .item-foot { flex-wrap: wrap; gap: 8px; }
+.item.in-cart .item-foot .stepper { flex: 1 1 100%; justify-content: space-between; }
+
+/* ===== Стоп-лист: позиция закончилась ===== */
+.soldout-tag {
+  display: none;
+  position: absolute;
+  top: 18px;
+  left: 18px;
+  padding: 5px 14px;
+  border-radius: 999px;
+  background: var(--cream);
+  color: var(--espresso);
+  font-size: 13px;
+  font-weight: 600;
+  box-shadow: var(--soft-shadow);
+}
+
+.item.soldout .soldout-tag { display: block; }
+.item.soldout img,
+.item.soldout h3,
+.item.soldout p,
+.item.soldout .price { opacity: 0.45; }
+
+/* ===== Плашка корзины внизу экрана ===== */
+.cart-bar {
+  position: fixed;
+  left: 50%;
+  bottom: calc(16px + env(safe-area-inset-bottom));
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  max-width: calc(100% - 32px);
+  padding: 8px 8px 8px 24px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--espresso);
+  color: var(--cream);
+  font: inherit;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+  box-shadow: var(--soft-shadow-lg), 0 0 40px -12px var(--glow);
+  opacity: 0;
+  pointer-events: none;
+  transform: translate(-50%, 140%);
+  transition: transform 0.6s var(--ease), opacity 0.4s var(--ease), background 0.35s var(--ease);
+}
+
+.cart-bar.show { opacity: 1; pointer-events: auto; transform: translate(-50%, 0); }
+.cart-bar:hover { background: var(--espresso-soft); }
+
+.cart-bar-arrow {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: var(--cream);
+  color: var(--espresso);
+  transition: transform 0.45s var(--spring);
+}
+
+.cart-bar:hover .cart-bar-arrow { transform: translateX(3px); }
+
+/* пока плашка видна, низ футера не прячется под ней */
+body.has-cart .footer-inner { padding-bottom: 96px; }
+
+/* ===== Шторка «Ваш заказ» ===== */
+body.sheet-open { overflow: hidden; }
+
+.sheet-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 30;
+  background: rgba(43, 26, 18, 0.45);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.5s var(--ease);
+}
+
+.sheet-backdrop.show { opacity: 1; pointer-events: auto; }
+
+.sheet {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 40;
+  max-height: 88vh;
+  max-height: 88dvh;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 22px 20px calc(22px + env(safe-area-inset-bottom));
+  border-radius: 36px 36px 0 0;
+  background: var(--cream);
+  color: var(--ink);
+  box-shadow: 0 -20px 50px -20px rgba(43, 26, 18, 0.55);
+  visibility: hidden;
+  transform: translateY(105%);
+  /* после закрытия прячем совсем — чтобы Tab не попадал внутрь */
+  transition: transform 0.6s var(--ease), visibility 0s 0.6s;
+}
+
+.sheet.open {
+  visibility: visible;
+  transform: none;
+  transition: transform 0.6s var(--ease);
+}
+
+.sheet-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 8px;
+}
+
+.sheet-head h2 { margin: 0; font-size: 36px; }
+
+.sheet-close {
+  flex: none;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 2px solid var(--espresso);
+  background: transparent;
+  color: var(--espresso);
+  font: inherit;
+  font-size: 24px;
+  line-height: 1;
+  cursor: pointer;
+  transition: background 0.35s var(--ease), color 0.35s var(--ease), transform 0.45s var(--spring);
+}
+
+.sheet-close:hover { background: var(--espresso); color: var(--cream); transform: rotate(90deg); }
+
+.cart-alert {
+  margin: 8px 0;
+  padding: 12px 16px;
+  border-radius: 20px;
+  background: rgba(154, 74, 58, 0.12);
+  color: #9a4a3a;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.cart-empty { color: var(--muted-dark); padding: 12px 0; }
+
+.cart-alert[hidden],
+.cart-empty[hidden],
+.cart-hint[hidden] { display: none; }
+
+.cart-list { list-style: none; }
+
+.cart-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 0;
+  border-bottom: 1px solid rgba(43, 26, 18, 0.1);
+}
+
+.cart-row-info { min-width: 0; }
+.cart-row-info b { display: block; font-size: 16px; }
+.cart-row-info span { display: block; font-size: 13px; color: var(--muted-dark); }
+.cart-row.is-out .cart-row-info b { opacity: 0.5; }
+.cart-row.is-out .cart-row-info span { color: #9a4a3a; font-weight: 600; }
+
+.cart-remove {
+  margin-top: 2px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--muted-dark);
+  font: inherit;
+  font-size: 13px;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+  transition: color 0.35s var(--ease);
+}
+
+.cart-remove:hover { color: var(--espresso); }
+
+/* в светлой шторке кнопки счётчика — тёмные */
+.sheet .stepper { flex: none; background: rgba(90, 42, 29, 0.08); padding: 3px; }
+.sheet .minus { border-color: rgba(90, 42, 29, 0.4); color: var(--espresso); }
+.sheet .minus:hover { background: var(--espresso); color: var(--cream); }
+.sheet .add { width: 34px; height: 34px; font-size: 20px; background: var(--espresso); color: var(--cream); }
+.sheet .add:hover { background: var(--espresso-soft); transform: scale(1.08); }
+.sheet .add:disabled:hover { background: var(--espresso); color: var(--cream); transform: none; }
+
+.cart-block { margin-top: 18px; }
+
+.cart-label {
+  display: block;
+  margin-bottom: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--muted-dark);
+}
+
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+
+/* поля ввода: мягкие, со светлой подложкой */
+.field {
+  width: 100%;
+  padding: 12px 18px;
+  border: 1.5px solid rgba(90, 42, 29, 0.25);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.55);
+  color: var(--ink);
+  font: inherit;
+  font-size: 16px; /* меньше 16px — iPhone приближает страницу при вводе */
+  transition: border-color 0.35s var(--ease), box-shadow 0.35s var(--ease);
+}
+
+textarea.field { border-radius: 22px; resize: vertical; min-height: 70px; }
+
+.field:focus {
+  outline: none;
+  border-color: var(--espresso);
+  box-shadow: 0 0 0 4px rgba(90, 42, 29, 0.12);
+}
+
+.cart-total {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin-top: 20px;
+  padding-top: 16px;
+  border-top: 1px solid rgba(43, 26, 18, 0.12);
+  font-weight: 600;
+}
+
+.cart-total b { font-family: var(--font-display); font-size: 32px; font-variant-numeric: lining-nums; }
+
+.cart-hint { margin-top: 6px; color: #9a4a3a; font-size: 14px; font-weight: 600; }
+
+.btn-send { display: block; width: 100%; margin-top: 14px; text-align: center; }
+
+/* неактивная кнопка: бледная и не всплывает */
+.btn-send.disabled,
+.btn-send.disabled:hover {
+  opacity: 0.45;
+  cursor: not-allowed;
+  background: var(--espresso);
+  border-color: var(--espresso);
+  transform: none;
+  box-shadow: none;
+}
+
+.cart-note { margin-top: 10px; text-align: center; font-size: 12px; color: var(--muted-dark); }
+
+/* ===== Тост «Заказ отправлен» ===== */
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: calc(24px + env(safe-area-inset-bottom));
+  z-index: 50;
+  width: max-content; /* иначе при left: 50% текст переносится раньше времени */
+  max-width: calc(100% - 32px);
+  padding: 14px 24px;
+  border-radius: 999px;
+  background: var(--ink);
+  color: var(--cream);
+  font-weight: 600;
+  text-align: center;
+  box-shadow: var(--soft-shadow-lg);
+  opacity: 0;
+  pointer-events: none;
+  transform: translate(-50%, 20px);
+  transition: opacity 0.4s var(--ease), transform 0.6s var(--ease);
+}
+
+.toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+/* ссылка на админку в футере — тихая, не отвлекает */
+.footer-bottom .admin-link { color: var(--muted-light); opacity: 0.8; }
+.footer-bottom .admin-link:hover { opacity: 1; color: var(--cream); }
+
 /* ===== Компьютер (шире 860px) ===== */
 @media (min-width: 860px) {
   .header { padding: 10px 10px 10px 30px; margin-top: 16px; top: 16px; }
@@ -994,7 +1349,7 @@ a.ccard:hover .ico { transform: rotate(-8deg) scale(1.08); box-shadow: 0 0 22px 
   .item h3 { font-size: 26px; }
 
   .preorder { margin: 24px auto; max-width: 1020px; padding: 56px; }
-  .steps { grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .steps { grid-template-columns: repeat(2, 1fr); gap: 16px; } /* 4 шага — сеткой 2×2 */
   .steps li { padding: 22px; }
   .delivery { grid-template-columns: 1fr auto; align-items: center; }
 
@@ -1008,6 +1363,24 @@ a.ccard:hover .ico { transform: rotate(-8deg) scale(1.08); box-shadow: 0 0 22px 
   .footer-lead { font-size: 52px; }
 
   blockquote { flex-basis: calc((100% - 28px) / 3); } /* 3 карточки в ряд */
+
+  /* на широкой карточке счётчик помещается рядом с ценой */
+  .item.in-cart .item-foot { flex-wrap: nowrap; }
+  .item.in-cart .item-foot .stepper { flex: none; }
+
+  /* шторка корзины — панель справа */
+  .sheet {
+    top: 16px;
+    right: 16px;
+    bottom: 16px;
+    left: auto;
+    width: 420px;
+    max-height: none;
+    padding: 28px;
+    border-radius: 36px;
+    box-shadow: -20px 0 60px -20px rgba(43, 26, 18, 0.55);
+    transform: translateX(calc(100% + 32px));
+  }
 }
 
 /* у кого в системе "уменьшить движение" — без анимаций */

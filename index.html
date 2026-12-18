@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Chill & Brew — кофейня в Алматы</title>
-  <meta name="description" content="Кофе, матча и десерты. Предзаказ навынос через Telegram — забираете без очереди.">
+  <meta name="description" content="Кофе, матча и десерты в Алматы. Соберите заказ на сайте, отправьте в WhatsApp и заберите навынос без очереди.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Manrope:wght@400;600&display=swap" rel="stylesheet">
@@ -23,8 +23,7 @@
       <a href="#preorder">Заказать</a>
       <a href="#contacts">Контакты</a>
     </nav>
-    <!-- Когда будет бот предзаказа, замени #preorder на ссылку t.me/... -->
-    <a class="btn btn-small" href="#preorder">Заказать</a>
+    <a class="btn btn-small" href="#menu">Заказать</a>
   </header>
 
   <main id="top">
@@ -33,7 +32,7 @@
     <section class="hero">
       <div class="hero-text">
         <h1 class="wordmark"><span>chill</span>BREW</h1>
-        <p>Кофе, матча и десерты в двух минутах от метро. Закажите в Telegram по дороге и заберите без очереди.</p>
+        <p>Кофе, матча и десерты в двух минутах от метро. Соберите заказ на сайте, отправьте в WhatsApp по дороге и заберите без очереди.</p>
         <div class="hero-actions">
           <a class="btn" href="#preorder">Заказать навынос</a>
           <a class="btn btn-ghost" href="#menu">Смотреть меню</a>
@@ -54,6 +53,10 @@
     <!-- 3. МЕНЮ -->
     <section class="section reveal" id="menu">
       <h2>Меню</h2>
+
+      <!-- акция дня: текст и включение — в админке -->
+      <p class="promo" id="promo" hidden><b>Акция дня</b><span id="promo-text"></span></p>
+
       <div class="menu">
 
         <div class="tabs" role="tablist" aria-label="Категории меню">
@@ -63,47 +66,32 @@
           <button class="tab" role="tab" aria-selected="false" data-cat="desserts">Десерты</button>
         </div>
 
-        <div class="items">
-          <!-- Классика -->
-          <article class="item" data-cat="classic"><img src="img/espresso.webp" alt="Двойной эспрессо в тёмной керамической чашке" width="640" height="640" loading="lazy" decoding="async"><h3>Эспрессо</h3><p>Двойной шот на зерне из Эфиопии.</p><div class="item-foot"><span class="price">900 ₸</span><a class="add" href="#preorder" aria-label="Заказать: Эспрессо">+</a></div></article>
-          <article class="item" data-cat="classic"><img src="img/americano.webp" alt="Американо в тёмной керамической чашке" width="640" height="640" loading="lazy" decoding="async"><h3>Американо</h3><p>Эспрессо и горячая вода, 300 мл.</p><div class="item-foot"><span class="price">1 100 ₸</span><a class="add" href="#preorder" aria-label="Заказать: Американо">+</a></div></article>
-          <article class="item" data-cat="classic"><img src="img/cappuccino.webp" alt="Капучино с латте-артом в виде сердца" width="640" height="640" loading="lazy" decoding="async"><h3>Капучино</h3><p>Эспрессо и плотная молочная пена.</p><div class="item-foot"><span class="price">1 500 ₸</span><a class="add" href="#preorder" aria-label="Заказать: Капучино">+</a></div></article>
-          <article class="item" data-cat="classic"><img src="img/flat-white.webp" alt="Флэт уайт с латте-артом" width="640" height="640" loading="lazy" decoding="async"><h3>Флэт уайт</h3><p>Двойной эспрессо, меньше молока, ярче вкус.</p><div class="item-foot"><span class="price">1 700 ₸</span><a class="add" href="#preorder" aria-label="Заказать: Флэт уайт">+</a></div></article>
-
-          <!-- Авторский -->
-          <article class="item" data-cat="signature" hidden><img src="img/cinnamon-cocoa.webp" alt="Капучино, посыпанный какао, с палочкой корицы" width="640" height="640" loading="lazy" decoding="async"><h3>Корица и какао</h3><p>Капучино с корицей и посыпкой из какао.</p><div class="item-foot"><span class="price">1 900 ₸</span><a class="add" href="#preorder" aria-label="Заказать: Корица и какао">+</a></div></article>
-          <article class="item" data-cat="signature" hidden><img src="img/caramel-latte.webp" alt="Латте с сеткой из карамельного соуса" width="640" height="640" loading="lazy" decoding="async"><h3>Карамельный латте</h3><p>Латте с соусом из солёной карамели.</p><div class="item-foot"><span class="price">1 900 ₸</span><a class="add" href="#preorder" aria-label="Заказать: Карамельный латте">+</a></div></article>
-          <article class="item" data-cat="signature" hidden><img src="img/lavender-raf.webp" alt="Раф с веточкой сушёной лаванды" width="640" height="640" loading="lazy" decoding="async"><h3>Лавандовый раф</h3><p>Сливочный раф с лавандовым сиропом.</p><div class="item-foot"><span class="price">2 100 ₸</span><a class="add" href="#preorder" aria-label="Заказать: Лавандовый раф">+</a></div></article>
-
-          <!-- Матча -->
-          <article class="item" data-cat="matcha" hidden><img src="img/matcha-latte.webp" alt="Матча-латте с латте-артом" width="640" height="640" loading="lazy" decoding="async"><h3>Матча-латте</h3><p>Японская матча на молоке на выбор.</p><div class="item-foot"><span class="price">2 000 ₸</span><a class="add" href="#preorder" aria-label="Заказать: Матча-латте">+</a></div></article>
-          <article class="item" data-cat="matcha" hidden><img src="img/dalgona-matcha.webp" alt="Холодная далгона-матча в стеклянной кружке" width="640" height="640" loading="lazy" decoding="async"><h3>Далгона-матча</h3><p>Взбитая матча поверх холодного молока.</p><div class="item-foot"><span class="price">2 200 ₸</span><a class="add" href="#preorder" aria-label="Заказать: Далгона-матча">+</a></div></article>
-          <article class="item" data-cat="matcha" hidden><img src="img/blueberry-matcha.webp" alt="Слоистая черничная матча с ягодами сверху" width="640" height="640" loading="lazy" decoding="async"><h3>Черничная матча</h3><p>Матча с черничным пюре и льдом.</p><div class="item-foot"><span class="price">2 300 ₸</span><a class="add" href="#preorder" aria-label="Заказать: Черничная матча">+</a></div></article>
-
-          <!-- Десерты -->
-          <article class="item" data-cat="desserts" hidden><img src="img/cheesecake.webp" alt="Кусок баскского чизкейка с карамельной корочкой" width="640" height="640" loading="lazy" decoding="async"><h3>Сан-Себастьян</h3><p>Баскский чизкейк с карамельной корочкой.</p><div class="item-foot"><span class="price">2 200 ₸</span><a class="add" href="#preorder" aria-label="Заказать: Сан-Себастьян">+</a></div></article>
-          <article class="item" data-cat="desserts" hidden><img src="img/almond-croissant.webp" alt="Круассан с миндальными лепестками" width="640" height="640" loading="lazy" decoding="async"><h3>Миндальный круассан</h3><p>Слоёное тесто, миндальный крем.</p><div class="item-foot"><span class="price">1 400 ₸</span><a class="add" href="#preorder" aria-label="Заказать: Миндальный круассан">+</a></div></article>
-          <article class="item" data-cat="desserts" hidden><img src="img/brownie.webp" alt="Шоколадный брауни на тёмной тарелке" width="640" height="640" loading="lazy" decoding="async"><h3>Брауни</h3><p>Тёмный шоколад, влажная серединка.</p><div class="item-foot"><span class="price">1 200 ₸</span><a class="add" href="#preorder" aria-label="Заказать: Брауни">+</a></div></article>
+        <!-- карточки строятся в script.js из массива MENU (menu-data.js) -->
+        <div class="items" id="menu-items">
+          <noscript><p>Чтобы увидеть меню и собрать заказ, включите JavaScript.</p></noscript>
         </div>
       </div>
 
-      <div class="milk">
-        <span>Альтернативное молоко без доплаты:</span>
-        <button class="chip active" aria-pressed="true">Овсяное</button>
-        <button class="chip" aria-pressed="false">Соевое</button>
-        <button class="chip" aria-pressed="false">Миндальное</button>
+      <!-- выбор молока связан с корзиной: тот же выбор видно в «Ваш заказ» -->
+      <div class="milk" data-milk-group>
+        <span>Молоко на выбор, альтернативное — без доплаты:</span>
+        <button class="chip active" aria-pressed="true" data-milk="Обычное">Обычное</button>
+        <button class="chip" aria-pressed="false" data-milk="Овсяное">Овсяное</button>
+        <button class="chip" aria-pressed="false" data-milk="Миндальное">Миндальное</button>
+        <button class="chip" aria-pressed="false" data-milk="Кокосовое">Кокосовое</button>
       </div>
     </section>
 
-    <!-- 4. ПРЕДЗАКАЗ ЧЕРЕЗ БОТ -->
+    <!-- 4. ПРЕДЗАКАЗ В WHATSAPP -->
     <section class="section preorder reveal" id="preorder">
       <h2>Навынос без очереди</h2>
       <ol class="steps">
-        <li><b>Выберите напиток</b><span>В Telegram-боте: размер, молоко, сироп.</span></li>
-        <li><b>Скажите, когда придёте</b><span>Через 5, 10 или 15 минут.</span></li>
-        <li><b>Заберите на стойке</b><span>Стакан с вашим именем уже ждёт.</span></li>
+        <li><b>Выберите напитки</b><span>Нажмите «+» в меню и выберите молоко.</span></li>
+        <li><b>Укажите, когда заберёте</b><span>Через 10, 15, 20 или 30 минут.</span></li>
+        <li><b>Отправьте заказ в WhatsApp</b><span>Сообщение с заказом соберётся само.</span></li>
+        <li><b>Заберите без очереди</b><span>Стакан с вашим именем уже ждёт.</span></li>
       </ol>
-      <a class="btn" href="#preorder">Заказать в Telegram</a>
+      <a class="btn" href="#menu">Собрать заказ</a>
 
       <!-- Доставка через агрегаторы.
            Для настоящей кофейни замени ссылки на страницу заведения в каждом сервисе. -->
@@ -137,7 +125,7 @@
         <blockquote><p>Сидел тут с ноутбуком полдня: тихо, розетки у каждого стола, Wi-Fi не отваливается.</p><cite>— Ерлан</cite></blockquote>
         <blockquote><p>Сан-Себастьян тут лучше, чем в половине ресторанов. Беру к нему флэт уайт, и это идеальный вечер.</p><cite>— Камила</cite></blockquote>
         <blockquote><p>Бариста запомнил, что я пью раф без сахара. Мелочь, а приятно возвращаться.</p><cite>— Тимур</cite></blockquote>
-        <blockquote><p>Перед парами забегаем всей группой. Заказ через бота, никто не опаздывает.</p><cite>— Асель</cite></blockquote>
+        <blockquote><p>Перед парами забегаем всей группой. Заказ в WhatsApp, никто не опаздывает.</p><cite>— Асель</cite></blockquote>
         <blockquote><p>Лавандовый раф звучал странно, но теперь это мой любимый напиток. Рекомендую попробовать.</p><cite>— Мадина</cite></blockquote>
         <blockquote><p>Американо на эфиопском зерне — кислинка, ягоды, без горечи. Видно, что к кофе тут относятся серьёзно.</p><cite>— Нурсултан</cite></blockquote>
       </div>
@@ -230,7 +218,7 @@
           <span class="fhead">Связаться</span>
           <a href="https://wa.me/77001234567" target="_blank" rel="noopener">WhatsApp</a>
           <a href="https://instagram.com/" target="_blank" rel="noopener">Instagram</a>
-          <a href="#preorder">Telegram-бот</a>
+          <a href="#preorder">Предзаказ в WhatsApp</a>
         </div>
 
         <div class="footer-col">
@@ -245,12 +233,80 @@
 
       <div class="footer-bottom">
         <span>© 2026 Chill & Brew — демо-проект</span>
-        <span>Сайт и бот предзаказа — <a href="https://moraxxvi.github.io" target="_blank" rel="noopener">Мансур</a></span>
+        <span>Сайт и предзаказ в WhatsApp — <a href="https://moraxxvi.github.io" target="_blank" rel="noopener">Мансур</a></span>
+        <a class="admin-link" href="admin.html">Админка (демо)</a>
         <a class="to-top" href="#top" aria-label="Наверх">↑</a>
       </div>
     </div>
   </footer>
 
+  <!-- ===== КОРЗИНА ===== -->
+  <!-- плашка внизу: появляется, когда в корзине что-то есть -->
+  <button class="cart-bar" id="cart-bar" type="button" aria-controls="cart" aria-expanded="false" tabindex="-1">
+    <span id="cart-bar-text">0 позиций · 0 ₸</span>
+    <span class="cart-bar-arrow" aria-hidden="true">→</span>
+  </button>
+
+  <div class="sheet-backdrop" id="cart-backdrop"></div>
+
+  <!-- шторка «Ваш заказ»: снизу на телефоне, справа на компьютере -->
+  <aside class="sheet" id="cart" role="dialog" aria-modal="true" aria-labelledby="cart-title" inert>
+    <div class="sheet-head">
+      <h2 id="cart-title">Ваш заказ</h2>
+      <button class="sheet-close" id="cart-close" type="button" aria-label="Закрыть">×</button>
+    </div>
+
+    <p class="cart-alert" id="cart-closed" hidden>Сейчас кофейня закрыта — заказ отправить не получится. Загляните позже.</p>
+
+    <p class="cart-empty" id="cart-empty">Пока пусто. Нажмите «+» у напитка в меню.</p>
+    <ul class="cart-list" id="cart-list"></ul>
+
+    <div class="cart-block">
+      <span class="cart-label">Молоко</span>
+      <div class="chips" data-milk-group>
+        <button class="chip" type="button" data-milk="Обычное">Обычное</button>
+        <button class="chip" type="button" data-milk="Овсяное">Овсяное</button>
+        <button class="chip" type="button" data-milk="Миндальное">Миндальное</button>
+        <button class="chip" type="button" data-milk="Кокосовое">Кокосовое</button>
+      </div>
+    </div>
+
+    <div class="cart-block">
+      <span class="cart-label">Заберу через</span>
+      <div class="chips" id="pickup">
+        <button class="chip" type="button" data-min="10">10 мин</button>
+        <button class="chip" type="button" data-min="15">15 мин</button>
+        <button class="chip" type="button" data-min="20">20 мин</button>
+        <button class="chip" type="button" data-min="30">30 мин</button>
+      </div>
+    </div>
+
+    <div class="cart-block">
+      <label class="cart-label" for="order-name">Имя — напишем на стакане</label>
+      <input class="field" id="order-name" type="text" maxlength="40" autocomplete="given-name" placeholder="Например, Аружан">
+    </div>
+
+    <div class="cart-block">
+      <label class="cart-label" for="order-comment">Комментарий</label>
+      <textarea class="field" id="order-comment" rows="2" maxlength="200" placeholder="Без сахара, погорячее…"></textarea>
+    </div>
+
+    <div class="cart-total">
+      <span>Итого</span>
+      <b id="cart-total">0 ₸</b>
+    </div>
+
+    <p class="cart-hint" id="cart-hint" hidden></p>
+
+    <!-- ссылка собирается в script.js: wa.me/номер?text=текст заказа -->
+    <a class="btn btn-send" id="send-order" href="#" target="_blank" rel="noopener" aria-disabled="true">Отправить заказ в WhatsApp</a>
+    <p class="cart-note">Демо: заказ уйдёт на вымышленный номер +7 700 000 00 00.</p>
+  </aside>
+
+  <!-- короткое сообщение внизу экрана -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="menu-data.js"></script>
   <script src="script.js"></script>
 </body>
 </html>

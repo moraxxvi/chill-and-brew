@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Админка (демо) — Chill & Brew</title>
+  <!-- админку не нужно показывать в поиске -->
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Manrope:wght@400;600&display=swap" rel="stylesheet">
+  <!-- общие токены, кнопки, чипсы и поля берём из стилей сайта -->
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="admin.css">
+</head>
+<body class="admin">
+
+  <!-- пометка, что это демо, видна всегда -->
+  <p class="demo-banner">Демо-админка: изменения сохраняются только в этом браузере. В настоящей версии — вход по паролю и общая база.</p>
+
+  <!-- ===== ВХОД ПО PIN ===== -->
+  <section class="login" id="login">
+    <form class="login-card" id="login-form" autocomplete="off">
+      <span class="logo login-logo"><span>chill</span>BREW</span>
+      <h1>Вход для сотрудников</h1>
+      <label class="cart-label" for="pin">PIN-код</label>
+      <input class="field pin-field" id="pin" type="password" inputmode="numeric" maxlength="4" placeholder="••••" autocomplete="off">
+      <p class="pin-error" id="pin-error" role="alert"></p>
+      <button class="btn" type="submit">Войти</button>
+      <p class="pin-hint">демо-PIN: 1234 <span>(это имитация входа, а не защита)</span></p>
+      <a class="back-link" href="index.html">← на сайт</a>
+    </form>
+  </section>
+
+  <!-- ===== АДМИНКА ===== -->
+  <div class="app" id="app" hidden>
+    <header class="a-head">
+      <a class="logo" href="index.html" title="Открыть сайт"><span>chill</span>BREW</a>
+      <span class="a-title">Админка</span>
+      <button class="btn btn-ghost btn-small" id="logout" type="button">Выйти</button>
+    </header>
+
+    <nav class="a-tabs" role="tablist" aria-label="Разделы админки">
+      <button class="a-tab active" role="tab" aria-selected="true" aria-controls="tab-orders" data-tab="orders">Заказы <span class="a-badge" id="badge-new" hidden>0</span></button>
+      <button class="a-tab" role="tab" aria-selected="false" aria-controls="tab-menu" data-tab="menu">Меню</button>
+      <button class="a-tab" role="tab" aria-selected="false" aria-controls="tab-settings" data-tab="settings">Настройки</button>
+    </nav>
+
+    <!-- Заказы -->
+    <section class="a-panel" id="tab-orders" role="tabpanel">
+      <div class="a-stats">
+        <div class="a-stat"><span>Заказов сегодня</span><b id="stat-count">0</b></div>
+        <div class="a-stat"><span>Выручка сегодня</span><b id="stat-sum">0 ₸</b></div>
+      </div>
+
+      <div class="a-empty" id="orders-empty">
+        <b>Заказов пока нет</b>
+        <span>Оформите тестовый заказ на сайте — он появится здесь.</span>
+        <a class="btn btn-small" href="index.html#menu" target="_blank" rel="noopener">Открыть меню сайта</a>
+      </div>
+
+      <div class="orders" id="orders-list"></div>
+
+      <button class="btn btn-ghost a-wide" id="orders-clear" type="button">Очистить демо-заказы</button>
+    </section>
+
+    <!-- Меню -->
+    <section class="a-panel" id="tab-menu" role="tabpanel" hidden>
+      <p class="a-note">Наличие и цена сохраняются сразу и видны на сайте.</p>
+      <ul class="a-menu" id="menu-list"></ul>
+      <button class="btn btn-ghost a-wide" id="menu-reset" type="button">Сбросить к исходному меню</button>
+    </section>
+
+    <!-- Настройки -->
+    <section class="a-panel" id="tab-settings" role="tabpanel" hidden>
+      <div class="a-card">
+        <h2>Приём заказов</h2>
+        <div class="chips" id="open-switch">
+          <button class="chip" type="button" data-closed="false">Открыто сейчас</button>
+          <button class="chip" type="button" data-closed="true">Закрыто вручную</button>
+        </div>
+        <p class="a-note">Когда закрыто, на сайте горит «Сейчас закрыто» и заказ отправить нельзя.</p>
+      </div>
+
+      <div class="a-card">
+        <h2>Акция дня</h2>
+        <label class="switch">
+          <input type="checkbox" id="promo-on">
+          <span class="switch-ui" aria-hidden="true"></span>
+          <span class="switch-text">Показывать над меню</span>
+        </label>
+        <label class="cart-label" for="promo-text">Текст акции</label>
+        <textarea class="field" id="promo-text" rows="2" maxlength="120" placeholder="Например: второй капучино за полцены до 12:00"></textarea>
+      </div>
+
+      <a class="btn a-wide" href="index.html" target="_blank" rel="noopener">Открыть сайт</a>
+    </section>
+  </div>
+
+  <script src="menu-data.js"></script>
+  <script src="admin.js"></script>
+</body>
+</html>
